@@ -1022,32 +1022,38 @@
   /* ===== Visuels / annonces plein écran (copie de TVVisualsPopup du site) ===== */
   // version.json → "visuels": { "toutes": 3, "pendant": 1, "images": ["https://…/a.jpg", "https://…/b.jpg"], "du": "…", "au": "…" }
   //   un visuel pendant « pendant » minutes toutes les « toutes » minutes, en alternance ; du/au facultatifs.
+  // Plusieurs cycles possibles : "visuels": [ {…}, {…} ] — en cas de chevauchement, le premier de la liste passe devant.
   // Ancien format "annonces" (5 min visuel / 5 min écran normal) toujours accepté.
   var R1 = window.TV_REMOTE || {};
-  var ANN = R1.visuels || R1.annonces || null, ANN_ON = false, annOk = {};
-  if (ANN && Array.isArray(ANN.images) && ANN.images.length) {
-    ANN.images.forEach(function (src) {
+  var ANNS = [].concat(R1.visuels || R1.annonces || []).filter(function (a) { return a && Array.isArray(a.images) && a.images.length; });
+  var ANN_ON = false, annOk = {};
+  ANNS.forEach(function (a) {
+    a.images.forEach(function (src) {
+      if (src in annOk) return;
+      annOk[src] = false;
       var im = new Image();
       im.onload = function () { annOk[src] = true; };
       im.onerror = function () { annOk[src] = false; };
       im.src = src;
     });
-  } else ANN = null;
+  });
+  function annPick(a, now, stamp) {
+    if ((a.du && stamp < a.du) || (a.au && stamp >= a.au)) return '';
+    var n = a.images.length, idx = -1;
+    if (a.toutes) {
+      var every = Math.max(1, +a.toutes), dur = Math.max(1, +a.pendant || 1);
+      if (now.min % every < dur) idx = Math.floor(now.min / every) % n;
+    } else {
+      var step = Math.max(1, +a.minutes || 5), slot = Math.floor(now.min / step) % (2 * n);
+      if (slot % 2 === 0) idx = slot / 2;
+    }
+    return idx >= 0 && annOk[a.images[idx]] ? a.images[idx] : '';
+  }
   function updateAnnonce(now) {
     var show = '';
-    if (ANN && !NIGHT && $('bigLive').hidden) {
+    if (ANNS.length && !NIGHT && $('bigLive').hidden) {
       var stamp = now.iso + 'T' + pad2(now.h) + ':' + pad2(now.m);
-      if ((!ANN.du || stamp >= ANN.du) && (!ANN.au || stamp < ANN.au)) {
-        var n = ANN.images.length, idx = -1;
-        if (ANN.toutes) {
-          var every = Math.max(1, +ANN.toutes), dur = Math.max(1, +ANN.pendant || 1);
-          if (now.min % every < dur) idx = Math.floor(now.min / every) % n;
-        } else {
-          var step = Math.max(1, +ANN.minutes || 5), slot = Math.floor(now.min / step) % (2 * n);
-          if (slot % 2 === 0) idx = slot / 2;
-        }
-        if (idx >= 0 && annOk[ANN.images[idx]]) show = ANN.images[idx];
-      }
+      for (var k = 0; k < ANNS.length && !show; k++) show = annPick(ANNS[k], now, stamp);
     }
     var box = $('annonce');
     if (show) {
