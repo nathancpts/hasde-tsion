@@ -830,8 +830,10 @@
     var src = (data && data.kotel && data.kotel.liveUrl) || '/api/public/kotel';
     var url = /^https?:/.test(src) ? src : CONFIG.site + src;
     lastTime = -1; stalled = 0; mediaRetries = 0;
-    if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = url; playV(); }
-    else if (window.Hls && window.Hls.isSupported()) {
+    // hls.js en priorité : les versions récentes de Chrome et d'Android WebView se disent capables de lire
+    // le HLS en natif (canPlayType = "maybe") mais restent sur un écran noir avec le flux du Kotel.
+    // Le lecteur natif ne sert plus qu'en secours (navigateurs sans MSE, comme les anciens Safari iOS).
+    if (window.Hls && window.Hls.isSupported()) {
       var Hls = window.Hls;
       var inst = new Hls({ liveDurationInfinity: true, lowLatencyMode: false, liveSyncDurationCount: 4, maxBufferLength: 30, manifestLoadingMaxRetry: 3, levelLoadingMaxRetry: 3, fragLoadingMaxRetry: 4 });
       hls = inst;
@@ -843,7 +845,8 @@
         if (d.type === Hls.ErrorTypes.NETWORK_ERROR && mediaRetries++ < 1) { inst.startLoad(); return; }
         try { inst.destroy(); } catch (e) {} hls = null; retry();
       });
-    } else { setStatus('error'); return; }
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = url; playV(); }
+    else { setStatus('error'); return; }
     // Certaines TV ne signalent pas une coupure HLS : on vérifie que l'image avance réellement.
     watchdog = setInterval(function () {
       if (video.paused) { playV(); return; }
