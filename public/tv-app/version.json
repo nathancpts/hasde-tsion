@@ -1,15 +1,24 @@
 {
-  "version": "2026-11-27.2",
+  "version": "2026-12-03.1",
   "sunFps": 30,
   "video": true,
   "liveGrandMinutes": 0,
   "diagLive": true,
-  "visuels": {
-    "toutes": 3,
-    "pendant": 1,
-    "images": [
-      "https://hasde-tsion.com/__l5e/assets-v1/96dbc2eb-99a1-41bc-abaa-16ee7d8945eb/siha-rabbi-seouda-chlichit.jpg",
-      "https://hasde-tsion.com/__l5e/assets-v1/9108d73c-6a9d-4409-b982-bcbe154ccb75/lois-lachone-hara.jpg"
-    ]
-  }
+  "visuels": [
+    {
+      "du": "2026-12-03T00:00",
+      "au": "2026-12-13T00:00",
+      "toutes": 10,
+      "pendant": 2,
+      "images": ["affiche-hanouca.jpg"]
+    },
+    {
+      "toutes": 3,
+      "pendant": 1,
+      "images": [
+        "https://hasde-tsion.com/__l5e/assets-v1/96dbc2eb-99a1-41bc-abaa-16ee7d8945eb/siha-rabbi-seouda-chlichit.jpg",
+        "https://hasde-tsion.com/__l5e/assets-v1/9108d73c-6a9d-4409-b982-bcbe154ccb75/lois-lachone-hara.jpg"
+      ]
+    }
+  ]
 }
