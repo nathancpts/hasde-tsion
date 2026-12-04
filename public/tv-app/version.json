@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04.13",
+  "version": "2026-12-04.14",
   "sunFps": 30,
   "video": true,
   "liveGrandMinutes": 0,
@@ -15,12 +15,13 @@
       ]
     },
     {
-      "toutes": 3,
+      "toutes": 10,
       "pendant": 1,
       "images": [
         "https://hasde-tsion.com/__l5e/assets-v1/96dbc2eb-99a1-41bc-abaa-16ee7d8945eb/siha-rabbi-seouda-chlichit.jpg",
         "https://hasde-tsion.com/__l5e/assets-v1/9108d73c-6a9d-4409-b982-bcbe154ccb75/lois-lachone-hara.jpg"
-      ]
+      ],
+      "fete": true
     }
   ],
   "fete": {

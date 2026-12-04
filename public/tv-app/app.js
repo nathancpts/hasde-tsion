@@ -1136,6 +1136,7 @@
   // version.json → "visuels": { "toutes": 3, "pendant": 1, "images": ["https://…/a.jpg", "https://…/b.jpg"], "du": "…", "au": "…" }
   //   un visuel pendant « pendant » minutes toutes les « toutes » minutes, en alternance ; du/au facultatifs.
   // Plusieurs cycles possibles : "visuels": [ {…}, {…} ] — en cas de chevauchement, le premier de la liste passe devant.
+  // "fete": true = ce cycle passe aussi pendant le mode fête.
   // Ancien format "annonces" (5 min visuel / 5 min écran normal) toujours accepté.
   var R1 = window.TV_REMOTE || {};
   var ANNS = [].concat(R1.visuels || R1.annonces || []).filter(function (a) { return a && Array.isArray(a.images) && a.images.length; });
@@ -1164,9 +1165,9 @@
   }
   function updateAnnonce(now) {
     var show = '';
-    if (ANNS.length && !NIGHT && !SP_ON && $('bigLive').hidden) {
+    if (ANNS.length && !NIGHT && $('bigLive').hidden) {
       var stamp = now.iso + 'T' + pad2(now.h) + ':' + pad2(now.m);
-      for (var k = 0; k < ANNS.length && !show; k++) show = annPick(ANNS[k], now, stamp);
+      for (var k = 0; k < ANNS.length && !show; k++) if (!SP_ON || ANNS[k].fete) show = annPick(ANNS[k], now, stamp);
     }
     var box = $('annonce');
     if (show) {
