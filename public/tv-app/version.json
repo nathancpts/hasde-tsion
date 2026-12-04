@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03.2",
+  "version": "2026-12-04.1",
   "sunFps": 30,
   "video": true,
   "liveGrandMinutes": 0,
@@ -10,7 +10,9 @@
       "au": "2026-12-13T00:00",
       "toutes": 10,
       "pendant": 2,
-      "images": ["affiche-hanouca.jpg"]
+      "images": [
+        "affiche-hanouca.jpg"
+      ]
     },
     {
       "toutes": 3,
@@ -20,5 +22,64 @@
         "https://hasde-tsion.com/__l5e/assets-v1/9108d73c-6a9d-4409-b982-bcbe154ccb75/lois-lachone-hara.jpg"
       ]
     }
-  ]
+  ],
+  "special": {
+    "du": "2026-12-04T00:00",
+    "au": "2026-12-06T00:00",
+    "paracha": "Vayeshev",
+    "parachaHe": "וישב",
+    "jours": [
+      {
+        "titre": "Vendredi 4 décembre",
+        "horaires": [
+          [
+            "Minha et allumage des bougies",
+            "16:30"
+          ],
+          [
+            "Arvit",
+            "17:20"
+          ],
+          [
+            "Lois sur le Lachon Hara",
+            "17:35 – 18:05"
+          ]
+        ]
+      },
+      {
+        "titre": "Samedi 5 décembre",
+        "horaires": [
+          [
+            "Chah'arit",
+            "09:15"
+          ],
+          [
+            "Torah",
+            "10:15"
+          ],
+          [
+            "Minha",
+            "16:10"
+          ],
+          [
+            "Sih'a du Rabbi",
+            "17:00"
+          ],
+          [
+            "Arvit",
+            "17:50"
+          ]
+        ]
+      }
+    ],
+    "chema": "9:42 · 10:33",
+    "bloc2": {
+      "titre": "Fête · Hanouka",
+      "image": "special-hanouka-infos.jpg"
+    },
+    "bloc3": {
+      "titre": "Infos importantes",
+      "image": "special-mi-sheberakh.jpg"
+    }
+  }
 }
