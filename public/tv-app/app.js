@@ -1069,7 +1069,7 @@
   function renderNuit(now) {
     var stamp = spStamp(now), lit = Math.min(8, arr(SP.allumages).filter(function (t) { return t <= stamp; }).length);
     var next = arr(SP.allumages)[lit];
-    $('spNuit').textContent = lit > 0 ? NUITS[lit] + ' de Hanouka' : (next && next.slice(0, 10) === now.iso ? 'Allumage ce soir · ' + next.slice(11) : '');
+    $('spNuit').textContent = lit > 0 ? NUITS[lit] + ' de Hanoucca' : (next && next.slice(0, 10) === now.iso ? 'Allumage ce soir · ' + next.slice(11) : '');
   }
   function renderSpecial(now) {
     var on = spActive(now);
@@ -1088,7 +1088,7 @@
     var sig = JSON.stringify([now.iso, seouda, birkatDonors(), hor, data && data.date && data.date.parasha]);
     if (sig === spSig) return; spSig = sig;
     var shab = now.dow === 5 || now.dow === 6;
-    $('spHello').innerHTML = shab ? 'Chabbat Chalom <span class="font-hebrew" dir="rtl">שבת שלום</span>' : 'Hanouka Sameah’ <span class="font-hebrew" dir="rtl">חנוכה שמח</span>';
+    $('spHello').innerHTML = shab ? 'Chabbat Chalom <span class="font-hebrew" dir="rtl">שבת שלום</span>' : 'Hanoucca Sameah’ <span class="font-hebrew" dir="rtl">חנוכה שמח</span>';
     $('spDate').textContent = $('dateFr').textContent;
     $('spDateHe').textContent = $('dateHe').textContent;
     var par = (data && data.date && data.date.parasha) || '';

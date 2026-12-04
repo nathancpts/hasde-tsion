@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04.10",
+  "version": "2026-12-04.11",
   "sunFps": 30,
   "video": true,
   "liveGrandMinutes": 0,
@@ -47,9 +47,9 @@
         "titre": "2e soir — samedi 5 décembre",
         "bougies": "2 bougies · Allumage à la sortie de Chabbat",
         "texte": [
-          "La lumière de Chabbat se prolonge dans celle de Hanouka."
+          "La lumière de Chabbat se prolonge dans celle de Hanoucca."
         ],
-        "fin": "Chavoua Tov et Hanouka Saméa'h !"
+        "fin": "Chavoua Tov et Hanoucca Saméa'h !"
       },
       "2026-12-06": {
         "titre": "3e soir — dimanche 6 décembre",
@@ -57,7 +57,7 @@
         "texte": [
           "Chaque soir, on ajoute une lumière : on avance toujours dans la sainteté."
         ],
-        "fin": "Hanouka Saméa'h !"
+        "fin": "Hanoucca Saméa'h !"
       },
       "2026-12-07": {
         "titre": "4e soir — lundi 7 décembre",
@@ -65,7 +65,7 @@
         "texte": [
           "La moitié du chemin : la lumière grandit, la joie aussi."
         ],
-        "fin": "Hanouka Saméa'h !"
+        "fin": "Hanoucca Saméa'h !"
       },
       "2026-12-08": {
         "titre": "5e soir — mardi 8 décembre",
@@ -73,7 +73,7 @@
         "texte": [
           "Le soir où la lumière l'emporte sur l'obscurité : plus de flammes allumées que de soirs restants."
         ],
-        "fin": "Hanouka Saméa'h !"
+        "fin": "Hanoucca Saméa'h !"
       },
       "2026-12-09": {
         "titre": "6e soir — mercredi 9 décembre",
@@ -81,7 +81,7 @@
         "texte": [
           "Une fiole d'huile pure, et le miracle a duré huit jours."
         ],
-        "fin": "Hanouka Saméa'h !"
+        "fin": "Hanoucca Saméa'h !"
       },
       "2026-12-10": {
         "titre": "7e soir — jeudi 10 décembre",
@@ -89,7 +89,7 @@
         "texte": [
           "Pirsoumé Nissa : on fait connaître le miracle à tous."
         ],
-        "fin": "Hanouka Saméa'h !"
+        "fin": "Hanoucca Saméa'h !"
       },
       "2026-12-11": {
         "titre": "8e soir — vendredi 11 décembre",
@@ -97,11 +97,11 @@
         "texte": [
           "La 'hanoukia est complète : que sa lumière éclaire nos foyers toute l'année."
         ],
-        "fin": "Hanouka Saméa'h et Chabbat Chalom !"
+        "fin": "Hanoucca Saméa'h et Chabbat Chalom !"
       },
       "2026-12-12": {
-        "titre": "Samedi 12 décembre — Zot Hanouka",
-        "bougies": "Dernier jour de Hanouka",
+        "titre": "Samedi 12 décembre — Zot Hanoucca",
+        "bougies": "Dernier jour de Hanoucca",
         "texte": [],
         "fin": "Chabbat Chalom !"
       }
