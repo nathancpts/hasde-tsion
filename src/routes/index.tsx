@@ -1304,6 +1304,11 @@ function MobileLayout({ live, chabad, zmanim, dayOffset, setDayOffset }: { live:
   const sTorah = getCommunityTime(saturdayKey, "Torah");
   if (sTorah) { sTimes.push({ label: "Torah", value: sTorah }); sTimes.sort(cmp); }
 
+  const fridaySchedule = getCommunitySchedule(dateKey(nextFridaySaturday().friday));
+  const saturdaySchedule = getCommunitySchedule(saturdayKey);
+  if (fridaySchedule) vTimes.splice(0, vTimes.length, ...sortByTime(fridaySchedule.times));
+  if (saturdaySchedule) sTimes.splice(0, sTimes.length, ...sortByTime(saturdaySchedule.times));
+
   // Selected day is driven by dayOffset (0 = today, up to +6 = next week)
   const today = new Date();
   const selectedDate = new Date(today);
@@ -2023,6 +2028,11 @@ function PlanningTV() {
   if (sArvit) { sTimes.push({ label: "Arvit", value: sArvit }); sTimes.sort(cmp); }
   const sTorah = getCommunityTime(saturdayKey, "Torah");
   if (sTorah) { sTimes.push({ label: "Torah", value: sTorah }); sTimes.sort(cmp); }
+
+  const fridaySchedule = getCommunitySchedule(dateKey(nextFridaySaturday().friday));
+  const saturdaySchedule = getCommunitySchedule(saturdayKey);
+  if (fridaySchedule) vTimes.splice(0, vTimes.length, ...sortByTime(fridaySchedule.times));
+  if (saturdaySchedule) sTimes.splice(0, sTimes.length, ...sortByTime(saturdaySchedule.times));
 
   const clock = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
   const dateStr = now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });

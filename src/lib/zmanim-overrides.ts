@@ -127,6 +127,8 @@ export const COMMUNITY_MINHA_OVERRIDES: Record<string, string> = {
   "2026-11-14": "16:30",
   "2026-11-27": "16:40",
   "2026-11-28": "16:20",
+  "2026-12-04": "16:30",
+  "2026-12-05": "16:10",
 };
 
 export function getCommunityMinha(ymd: string): string | null {
@@ -200,6 +202,25 @@ const COMMUNITY_SCHEDULES: Record<string, CommunitySchedule> = {
       { label: "Chaharit", value: "09:15" },
       { label: "Torah", value: "10:15" },
       { label: "Minha", value: "16:20" },
+      { label: "Sih'a du Rabbi", value: "17:00" },
+      { label: "Arvit", value: "17:50" },
+    ],
+  },
+  "2026-12-04": {
+    times: [
+      { label: "Entrée de Chabbat", value: "16:30" },
+      { label: "Minha", value: "16:30" },
+      { label: "Arvit", value: "17:20" },
+      { label: "Lois sur le Lachon Hara", value: "17:35 - 18:05" },
+    ],
+  },
+  "2026-12-05": {
+    times: [
+      { label: "Limite Shema M\"A", value: "09:42" },
+      { label: "Chaharit", value: "09:15" },
+      { label: "Limite Shema GR\"A", value: "10:33" },
+      { label: "Torah", value: "10:15" },
+      { label: "Minha", value: "16:10" },
       { label: "Sih'a du Rabbi", value: "17:00" },
       { label: "Arvit", value: "17:50" },
     ],

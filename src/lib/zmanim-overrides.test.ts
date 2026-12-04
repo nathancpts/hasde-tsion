@@ -62,6 +62,48 @@ describe("Toldot 13 et 14 novembre 2026", () => {
   });
 });
 
+describe("Vayechev 4 et 5 décembre 2026", () => {
+  test("Minha vendredi à 16:30", () => {
+    assert.equal(getCommunityMinha("2026-12-04"), "16:30");
+    assert.equal(getCommunityTime("2026-12-04", "Minha"), "16:30");
+  });
+  test("allumage vendredi à 16:30", () => {
+    assert.equal(getCommunityTime("2026-12-04", "Entrée de Chabbat"), "16:30");
+  });
+  test("Arvit vendredi à 17:20", () => {
+    assert.equal(getCommunityTime("2026-12-04", "Arvit"), "17:20");
+  });
+  test("Lachon Hara vendredi de 17:35 à 18:05", () => {
+    assert.equal(getCommunityTime("2026-12-04", "Lois sur le Lachon Hara"), "17:35 - 18:05");
+  });
+  test("Chaharit samedi à 09:15", () => {
+    assert.equal(getCommunityTime("2026-12-05", "Chaharit"), "09:15");
+  });
+  test("Torah samedi à 10:15", () => {
+    assert.equal(getCommunityTime("2026-12-05", "Torah"), "10:15");
+  });
+  test("Minha samedi à 16:10", () => {
+    assert.equal(getCommunityMinha("2026-12-05"), "16:10");
+    assert.equal(getCommunityTime("2026-12-05", "Minha"), "16:10");
+  });
+  test("Sih'a du Rabbi samedi à 17:00", () => {
+    assert.equal(getCommunityTime("2026-12-05", "Sih'a du Rabbi"), "17:00");
+  });
+  test("Arvit samedi à 17:50", () => {
+    assert.equal(getCommunityTime("2026-12-05", "Arvit"), "17:50");
+  });
+  test("limite du Chéma samedi à 09:42", () => {
+    assert.equal(getCommunityTime("2026-12-05", "Limite Shema M\"A"), "09:42");
+  });
+  test("seconde limite du Chéma samedi à 10:33", () => {
+    assert.equal(getCommunityTime("2026-12-05", "Limite Shema GR\"A"), "10:33");
+  });
+  test("retour aux horaires habituels dimanche 6 décembre", () => {
+    assert.equal(getCommunitySchedule("2026-12-06"), null);
+    assert.equal(getCommunityMinha("2026-12-06"), null);
+  });
+});
+
 describe("exceptions limitées aux dates indiquées", () => {
   test("aucune exception hors des deux weekends", () => {
     assert.equal(getCommunitySchedule("2026-10-11"), null);
