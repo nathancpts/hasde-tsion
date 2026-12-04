@@ -119,6 +119,31 @@
     </article>
   </aside>
 
+  <!-- Mise en page spéciale en 3 blocs (ponctuelle, réglée dans version.json → "special") -->
+  <div id="special" class="special" hidden>
+    <section class="glass sp-col sp-main">
+      <div class="sp-top">
+        <div>
+          <p id="spDate" class="sp-date"></p>
+          <p id="spDateHe" class="sp-date-he font-hebrew" dir="rtl"></p>
+        </div>
+        <div id="spClock" class="sp-clock"></div>
+      </div>
+      <div class="sp-parasha"><span class="sp-k">Parachat</span><span id="spParasha" class="sp-p"></span><span id="spParashaHe" class="sp-phe font-hebrew" dir="rtl"></span></div>
+      <div id="spJours" class="sp-jours"></div>
+      <div id="spChema" class="sp-chema" hidden><span>Limite du Chéma <i>au plus tard</i></span><b id="spChemaT"></b></div>
+      <div class="sp-sub">
+        <p class="sp-k">La Séouda est offerte par</p>
+        <p id="spSeouda" class="sp-names"></p>
+      </div>
+      <div class="sp-sub">
+        <p class="sp-k">Birkat Hachana 5787 · Nos donateurs annuels</p>
+        <p id="spBirkat" class="sp-names sp-small"></p>
+      </div>
+    </section>
+    <section class="glass sp-col sp-pic"><p id="spT2" class="sp-k sp-ttl"></p><div class="sp-frame"><img id="spImg2" alt=""></div></section>
+    <section class="glass sp-col sp-pic"><p id="spT3" class="sp-k sp-ttl"></p><div class="sp-frame"><img id="spImg3" alt=""></div></section>
+  </div>
   <!-- Annonces en plein écran, en alternance avec l'écran normal (réglées dans version.json) -->
   <div id="annonce" class="annonce" aria-hidden="true"><img id="annonceBg" class="annonce-bg" alt=""><img id="annonceImg" class="annonce-img" alt=""></div>
 
