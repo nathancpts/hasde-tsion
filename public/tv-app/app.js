@@ -572,7 +572,7 @@
   var lastSun = 0, lastSky = 0, lastT = 0, sunCost = 0, sunFpsNow = CONFIG.sunFps;
   var NIGHT = false;
   function loop(t) {
-    if (!document.hidden && !NIGHT && !ANN_ON) {
+    if (!document.hidden && !NIGHT && !ANN_ON && !SP_ON) {
       var dt = Math.min(t - (lastT || t), 100); lastT = t;
       if (t - lastSun >= 1000 / sunFpsNow) {
         lastSun = t;
@@ -1022,19 +1022,32 @@
     nightCheck(); setInterval(nightCheck, 30000);
   }
 
-  /* ===== Mise en page spéciale en 3 blocs (ponctuelle) ===== */
+  /* ===== Mise en page spéciale en 3 blocs : écran de fête (ponctuel) ===== */
   // version.json → "special": { "du": "2026-12-04T00:00", "au": "2026-12-06T00:00", "paracha": "…", "parachaHe": "…",
   //   "jours": [ { "titre": "Vendredi 4 décembre", "horaires": [["Arvit", "17:20"], …] }, … ], "chema": "9:42 · 10:33",
-  //   "bloc2": { "titre": "…", "image": "a.jpg" }, "bloc3": { "titre": "…", "image": "b.jpg" } }
-  // Pendant la période, l'écran normal est remplacé par 3 blocs (le ciel animé reste en fond) ;
-  // le live et les visuels en alternance sont suspendus.
+  //   "allumages": ["2026-12-04T16:30", "2026-12-05T17:50", …] }   ← heure d'allumage de chaque soir de Hanouka
+  // Pendant la période, l'écran normal est remplacé par l'écran de fête ; le ciel, le live et les visuels
+  // en alternance sont suspendus (moins de calcul pour la télé).
   var SP = (window.TV_REMOTE && window.TV_REMOTE.special) || null, SP_ON = false, spSig = '';
+  var NUITS = ['', '1er soir', '2e soir', '3e soir', '4e soir', '5e soir', '6e soir', '7e soir', '8e soir'];
+  function spStamp(now) { return now.iso + 'T' + pad2(now.h) + ':' + pad2(now.m); }
   function spActive(now) {
     if (!SP) return false;
-    var stamp = now.iso + 'T' + pad2(now.h) + ':' + pad2(now.m);
+    var stamp = spStamp(now);
     return (!SP.du || stamp >= SP.du) && (!SP.au || stamp < SP.au);
   }
-  function spSetImg(id, src) { var im = $(id); if (src && im.getAttribute('src') !== src) im.setAttribute('src', src + '?v=' + (window.TV_VERSION || '')); }
+  function renderMenorah(now) {
+    var stamp = spStamp(now), lit = arr(SP.allumages).filter(function (t) { return t <= stamp; }).length;
+    lit = Math.min(8, lit);
+    var cs = document.querySelectorAll('#special .mn-c');
+    for (var k = 0; k < cs.length; k++) {
+      var i = +cs[k].getAttribute('data-i');
+      cs[k].classList.toggle('lit', i === 0 ? lit > 0 : i <= lit);
+    }
+    document.querySelector('#special .sp-menorah').classList.toggle('on', lit > 0);
+    var next = arr(SP.allumages)[lit];
+    $('spNuit').textContent = lit > 0 ? NUITS[lit] + ' de Hanouka' : (next ? 'Allumage ce soir · ' + next.slice(11) : '');
+  }
   function renderSpecial(now) {
     var on = spActive(now);
     if (on !== SP_ON) {
@@ -1045,6 +1058,7 @@
     }
     if (!on) return;
     $('spClock').innerHTML = pad2(now.h) + '<span>:</span>' + pad2(now.m);
+    renderMenorah(now);
     var seouda = arr(data && data.seouda).map(function (d) { return d.donateur; }).filter(Boolean);
     var sig = JSON.stringify([now.iso, seouda, birkatDonors()]);
     if (sig === spSig) return; spSig = sig;
@@ -1062,9 +1076,6 @@
     var sb = $('spSeouda'); clear(sb);
     if (seouda.length) seouda.forEach(function (n) { sb.appendChild(el('span', null, n)); }); else sb.textContent = '—';
     $('spBirkat').textContent = birkatDonors().join(' · ');
-    var b2 = SP.bloc2 || {}, b3 = SP.bloc3 || {};
-    $('spT2').textContent = b2.titre || ''; $('spT3').textContent = b3.titre || '';
-    spSetImg('spImg2', b2.image); spSetImg('spImg3', b3.image);
   }
   setInterval(function () { try { renderSpecial(paris()); } catch (e) {} }, 1000);
 

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04.1",
+  "version": "2026-12-04.2",
   "sunFps": 30,
   "video": true,
   "liveGrandMinutes": 0,
@@ -73,13 +73,9 @@
       }
     ],
     "chema": "9:42 · 10:33",
-    "bloc2": {
-      "titre": "Fête · Hanouka",
-      "image": "special-hanouka-infos.jpg"
-    },
-    "bloc3": {
-      "titre": "Infos importantes",
-      "image": "special-mi-sheberakh.jpg"
-    }
+    "allumages": [
+      "2026-12-04T16:30",
+      "2026-12-05T17:50"
+    ]
   }
 }
