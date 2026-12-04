@@ -1095,9 +1095,12 @@
     $('spParasha').textContent = par;
     $('spParashaHe').textContent = (data && data.date && data.date.parashaHe) || (SP.parachaHe && SP.parachaHe[par]) || '';
     var box = $('spJours'); clear(box);
+    var nRows = hor.days.reduce(function (n, j) { return n + j.list.length; }, 0);
+    box.className = 'sp-jours' + (nRows <= 8 ? ' big' : '');   // peu d'horaires : texte plus grand
     hor.days.forEach(function (j) {
       if (!j.list.length) return;
-      var day = el('div', 'sp-day'); day.appendChild(el('span', 'sp-day-t', spDayTitle(j.iso)));
+      var day = el('div', 'sp-day'); day.style.flex = (j.list.length + 0.7) + ' 1 0';   // chaque jour prend une part de hauteur selon son nombre d'horaires
+      day.appendChild(el('span', 'sp-day-t', spDayTitle(j.iso)));
       j.list.forEach(function (r) { var row = el('div', 'sp-row'); row.appendChild(el('span', null, spLabel(r.label))); row.appendChild(el('b', null, String(r.value || '').replace(/\s-\s/, ' – '))); day.appendChild(row); });
       box.appendChild(day);
     });

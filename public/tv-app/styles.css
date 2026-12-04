@@ -255,3 +255,13 @@ ul { margin: 0; }
 .sp-soir-b { display: inline-block; margin-top: 14px; padding: 7px 18px; border-radius: 999px; background: rgba(240,214,137,.12); border: 1px solid rgba(240,214,137,.45); font-family: var(--mont); font-size: 18px; font-weight: 700; color: #F7F2E6; }
 .sp-soir-tx p { margin-top: 22px; font-family: 'Frank Ruhl Libre', serif; font-size: 30px; font-style: italic; line-height: 1.35; color: #F7F2E6; }
 .sp-soir-f { margin-top: 26px; font-family: 'Frank Ruhl Libre', serif; font-size: 30px; font-weight: 700; color: var(--gold); }
+/* mode fête : les horaires occupent toute la hauteur libre du bloc 1 */
+.sp-main .sp-jours { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.sp-main .sp-day { display: flex; flex-direction: column; min-height: 0; }
+.sp-main .sp-row { flex: 1 1 0; align-items: center; min-height: 0; max-height: 124px; }
+.sp-main .sp-foot { margin-top: 14px; }
+.sp-jours.big .sp-row span { font-size: 25px; }
+.sp-jours.big .sp-row b { font-size: 32px; }
+.sp-jours.big .sp-day-t { font-size: 13.5px; }
+.sp-jours.big ~ .sp-chema span { font-size: 21px; }
+.sp-jours.big ~ .sp-chema b { font-size: 28px; }
