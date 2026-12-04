@@ -119,13 +119,13 @@
     </article>
   </aside>
 
-  <!-- Mise en page spéciale en 3 blocs (ponctuelle, réglée dans version.json → "special") — même style que l'écran habituel -->
+  <!-- Mode fête : écran en 3 blocs (réglé dans version.json → "fete") — même style que l'écran habituel -->
   <div id="special" class="special" hidden>
     <section class="glass sp-col sp-main">
       <div class="sp-top">
         <div>
-          <p class="label">Chabbat · horaires</p>
-          <p class="sp-hello">Chabbat Chalom <span class="font-hebrew" dir="rtl">שבת שלום</span></p>
+          <p class="label">La journée · horaires</p>
+          <p id="spHello" class="sp-hello"></p>
         </div>
         <div id="spClock" class="sp-clock"></div>
       </div>
@@ -135,7 +135,6 @@
       <div id="spJours" class="sp-jours"></div>
       <div id="spChema" class="sp-chema" hidden><span>Limite du Chéma <i>au plus tard</i></span><b id="spChemaT"></b></div>
       <div class="sp-foot">
-        <div class="sp-birkat"><p class="label">Birkat Hachana 5787</p><p class="sp-birkat-t">Nos donateurs annuels</p><p id="spBirkat" class="sp-birkat-n"></p></div>
         <div class="sp-sub"><p class="label">La Séouda est offerte par</p><p id="spSeouda" class="sp-names"></p></div>
       </div>
     </section>
@@ -145,11 +144,19 @@
         <h2 class="sp-fete-he font-hebrew" dir="rtl">חנוכה שמח</h2>
         <p class="sp-fete-fr">Hanouca Sameah</p>
         <div class="sp-rule"><span></span><svg class="sp-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20.66 17 H3.34 Z M12 22 L3.34 7 H20.66 Z"/></svg><span></span></div>
+        <div id="spSoir" class="sp-soir" hidden>
+          <p id="spSoirT" class="sp-soir-t"></p>
+          <p id="spSoirB" class="sp-soir-b"></p>
+          <div id="spSoirTx" class="sp-soir-tx"></div>
+          <p id="spSoirF" class="sp-soir-f"></p>
+        </div>
+        <div id="spDef" class="sp-def">
         <p class="sp-wish">La communauté Hasdé Tsion vous souhaite<br>de très belles fêtes de Hanouca.</p>
         <p id="spNuit" class="sp-nuit"></p>
         <div class="sp-item"><p class="label">À partir de vendredi</p><p class="sp-it">Allumage de la première bougie juste après Minha</p></div>
         <div class="sp-item"><p class="label">À partir de samedi soir</p><p class="sp-it">Dans la Amida, on passe à <b>Barekh Alénou</b></p><p class="sp-it">Samedi soir, allumage de la deuxième bougie</p></div>
         <div class="sp-item"><p class="label">Spécial Kidouch</p><p class="sp-it">Questions – réponses sur la fête, tout ce que vous devez savoir…</p></div>
+        </div>
       </div>
     </section>
 
@@ -166,6 +173,7 @@
         </div>
       </div>
       <p class="ms-prov">« Qui préserve sa bouche et sa langue préserve son âme de la détresse » <span>Proverbes 21, 23</span></p>
+      <div class="sp-birkat"><p class="label">Birkat Hachana 5787</p><p class="sp-birkat-t">Nos donateurs annuels</p><p id="spBirkat" class="sp-birkat-n"></p></div>
     </section>
   </div>
   <!-- Annonces en plein écran, en alternance avec l'écran normal (réglées dans version.json) -->

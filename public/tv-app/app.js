@@ -1022,24 +1022,54 @@
     nightCheck(); setInterval(nightCheck, 30000);
   }
 
-  /* ===== Mise en page spéciale en 3 blocs : écran de fête (ponctuel) ===== */
-  // version.json → "special": { "du": "2026-12-04T00:00", "au": "2026-12-06T00:00", "paracha": "…", "parachaHe": "…",
-  //   "jours": [ { "titre": "Vendredi 4 décembre", "horaires": [["Arvit", "17:20"], …] }, … ], "chema": "9:42 · 10:33",
-  //   "allumages": ["2026-12-04T16:30", "2026-12-05T17:50", …] }   ← heure d'allumage de chaque soir de Hanouka
-  // Pendant la période, l'écran normal est remplacé par les 3 blocs (le ciel animé reste en fond) ;
-  // le live et les visuels en alternance sont suspendus.
-  var SP = (window.TV_REMOTE && window.TV_REMOTE.special) || null, SP_ON = false, spSig = '';
+  /* ===== Mode fête : écran en 3 blocs (ponctuel) ===== */
+  // version.json → "fete": {
+  //   "du": "2026-12-04T00:00", "au": "2026-12-13T00:00",            ← période d'affichage
+  //   "parachaHe": { "Vayeshev": "וישב", … },                          ← nom hébreu de la paracha
+  //   "seouda": { "2026-12-04": ["Avram Niddam"], … },                ← remplace la séouda du site ces jours-là
+  //   "soirs": { "2026-12-05": { "titre": "…", "bougies": "…", "texte": ["…"], "fin": "…" }, … },  ← message du soir (bloc du milieu)
+  //   "allumages": ["2026-12-04T16:30", …] }                          ← heure d'allumage de chaque soir
+  // Bloc de gauche : horaires du site (offices du jour ; le vendredi, aussi ceux du samedi).
+  // Pendant la période, le ciel, le live et les visuels en alternance sont suspendus.
+  var R2 = window.TV_REMOTE || {};
+  var SP = R2.fete || R2.special || null, SP_ON = false, spSig = '';
   var NUITS = ['', '1er soir', '2e soir', '3e soir', '4e soir', '5e soir', '6e soir', '7e soir', '8e soir'];
+  var LABELS = { 'chaharit': 'Chah’arit', 'cha\'harit': 'Chah’arit', 'sih\'a du rabbi': 'Si’ha du Rabbi' };
   function spStamp(now) { return now.iso + 'T' + pad2(now.h) + ':' + pad2(now.m); }
   function spActive(now) {
     if (!SP) return false;
     var stamp = spStamp(now);
     return (!SP.du || stamp >= SP.du) && (!SP.au || stamp < SP.au);
   }
-  function renderMenorah(now) {
+  function spLabel(l) { var k = String(l || '').toLowerCase().replace(/’/g, '\''); return LABELS[k] || l; }
+  function spDayTitle(iso) {
+    try { var d = new Date(iso + 'T12:00:00Z'); var t = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); return t.charAt(0).toUpperCase() + t.slice(1); } catch (e) { return iso; }
+  }
+  function spAddDays(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  // En semaine sans offices saisis : horaires essentiels seulement (la limite du Chéma va dans son encadré)
+  var WEEKDAY_KEEP = /^alot|misheyakir|^hanetz|^lever|^hatzot$|^minha$|^sheq|chekia|coucher|sortie des [ée]toiles|^arvit|cha.?harit/i;
+  function spDays(now) {
+    var off = data && data.offices || {}, days = [];
+    var today = arr(off.aujourdhui).map(function (t) { return { label: t.label, value: t.value || t.time }; });
+    if (!today.length) today = todayTimes(now).filter(function (t) { return WEEKDAY_KEEP.test(t.label) || /limite sh/i.test(t.label); }).slice(0, 10);
+    days.push({ iso: now.iso, list: today });
+    if (now.dow === 5) {
+      var sat = spAddDays(now.iso, 1), p = off.prochains && off.prochains[sat];
+      if (p && arr(p.times).length) days.push({ iso: sat, list: arr(p.times).map(function (t) { return { label: t.label, value: t.value || t.time }; }) });
+    }
+    var chema = [];
+    days.forEach(function (d) {
+      d.list = d.list.filter(function (t) { if (/limite sh[eé]ma/i.test(t.label)) { if (d.iso === days[days.length - 1].iso) chema.push(t); return false; } return true; })
+        .sort(function (a, b) { var x = toMinTop(a.value), y = toMinTop(b.value); return (x == null ? 9999 : x) - (y == null ? 9999 : y); });
+    });
+    if (!chema.length) chema = rawToday().filter(function (t) { return /limite sh[eé]ma/i.test(t.label); });
+    chema.sort(function (a, b) { return (toMinTop(a.value) || 0) - (toMinTop(b.value) || 0); });
+    return { days: days, chema: chema.map(function (t) { return String(t.value).replace(/^0/, ''); }).join(' · ') };
+  }
+  function renderNuit(now) {
     var stamp = spStamp(now), lit = Math.min(8, arr(SP.allumages).filter(function (t) { return t <= stamp; }).length);
     var next = arr(SP.allumages)[lit];
-    $('spNuit').textContent = lit > 0 ? NUITS[lit] + ' de Hanouka' : (next ? 'Allumage ce soir · ' + next.slice(11) : '');
+    $('spNuit').textContent = lit > 0 ? NUITS[lit] + ' de Hanouka' : (next && next.slice(0, 10) === now.iso ? 'Allumage ce soir · ' + next.slice(11) : '');
   }
   function renderSpecial(now) {
     var on = spActive(now);
@@ -1051,26 +1081,40 @@
     }
     if (!on) return;
     $('spClock').innerHTML = pad2(now.h) + '<span>:</span>' + pad2(now.m);
-    renderMenorah(now);
-    // "seouda" dans version.json → remplace la séouda du site pour cet écran (sinon : données du site)
-    var seouda = (arr(SP.seouda).length ? arr(SP.seouda) : arr(data && data.seouda).map(function (d) { return d.donateur; })).filter(Boolean);
-    var sig = JSON.stringify([now.iso, seouda, birkatDonors()]);
+    renderNuit(now);
+    var override = SP.seouda && arr(SP.seouda[now.iso]);
+    var seouda = (override && override.length ? override : arr(data && data.seouda).map(function (d) { return d.donateur; })).filter(Boolean);
+    var hor = data ? spDays(now) : { days: [], chema: '' };
+    var sig = JSON.stringify([now.iso, seouda, birkatDonors(), hor, data && data.date && data.date.parasha]);
     if (sig === spSig) return; spSig = sig;
+    var shab = now.dow === 5 || now.dow === 6;
+    $('spHello').innerHTML = shab ? 'Chabbat Chalom <span class="font-hebrew" dir="rtl">שבת שלום</span>' : 'Hanouka Sameah’ <span class="font-hebrew" dir="rtl">חנוכה שמח</span>';
     $('spDate').textContent = $('dateFr').textContent;
     $('spDateHe').textContent = $('dateHe').textContent;
-    $('spParasha').textContent = SP.paracha || (data && data.date && data.date.parasha) || '';
-    $('spParashaHe').textContent = SP.parachaHe || '';
+    var par = (data && data.date && data.date.parasha) || '';
+    $('spParasha').textContent = par;
+    $('spParashaHe').textContent = (data && data.date && data.date.parashaHe) || (SP.parachaHe && SP.parachaHe[par]) || '';
     var box = $('spJours'); clear(box);
-    arr(SP.jours).forEach(function (j) {
-      var day = el('div', 'sp-day'); day.appendChild(el('span', 'sp-day-t', j.titre || ''));
-      arr(j.horaires).forEach(function (r) { var row = el('div', 'sp-row'); row.appendChild(el('span', null, r[0] || '')); row.appendChild(el('b', null, r[1] || '')); day.appendChild(row); });
+    hor.days.forEach(function (j) {
+      if (!j.list.length) return;
+      var day = el('div', 'sp-day'); day.appendChild(el('span', 'sp-day-t', spDayTitle(j.iso)));
+      j.list.forEach(function (r) { var row = el('div', 'sp-row'); row.appendChild(el('span', null, spLabel(r.label))); row.appendChild(el('b', null, String(r.value || '').replace(/\s-\s/, ' – '))); day.appendChild(row); });
       box.appendChild(day);
     });
-    $('spChema').hidden = !SP.chema; $('spChemaT').textContent = SP.chema || '';
+    $('spChema').hidden = !hor.chema; $('spChemaT').textContent = hor.chema;
     var sb = $('spSeouda'); clear(sb);
     if (seouda.length) seouda.forEach(function (n) { sb.appendChild(el('span', null, n)); }); else sb.textContent = '—';
     var bk = $('spBirkat'); clear(bk);
     birkatDonors().forEach(function (n, i) { if (i) bk.appendChild(document.createTextNode(' · ')); bk.appendChild(el('span', null, n)); });
+    // message du soir (bloc du milieu)
+    var soir = SP.soirs && SP.soirs[now.iso];
+    $('spSoir').hidden = !soir; $('spDef').hidden = !!soir;
+    if (soir) {
+      $('spSoirT').textContent = soir.titre || '';
+      $('spSoirB').textContent = soir.bougies || ''; $('spSoirB').hidden = !soir.bougies;
+      var tx = $('spSoirTx'); clear(tx); arr(soir.texte).forEach(function (l) { tx.appendChild(el('p', null, l)); });
+      $('spSoirF').textContent = soir.fin || '';
+    }
   }
   setInterval(function () { try { renderSpecial(paris()); } catch (e) {} }, 1000);
 
