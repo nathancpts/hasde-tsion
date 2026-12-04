@@ -208,14 +208,20 @@ ul { margin: 0; }
 .sp-names { margin-top: 6px; font-family: var(--mont); font-size: 20px; font-weight: 700; color: #F3F6FC; line-height: 1.35; }
 .sp-names span { display: block; }
 .sp-names.sp-small { font-size: 15px; font-weight: 500; line-height: 1.55; color: #DBE7FB; }
-/* bloc 2 : Hanouka (texte seul) */
-.sp-fete-txt { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 30px 40px; }
-.sp-fete-title { margin-top: 12px; font-family: var(--mont); font-size: 48px; font-weight: 900; color: #fff; line-height: 1.05; letter-spacing: -.01em; }
-.sp-fete-title .font-hebrew { display: block; margin-top: 10px; font-size: 40px; font-weight: 700; color: var(--gold); letter-spacing: 0; text-align: left; }
-.sp-nuit { align-self: flex-start; margin-top: 18px; padding: 6px 16px; border-radius: 999px; background: rgba(240,214,137,.14); border: 1px solid rgba(240,214,137,.45); font-family: var(--mont); font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.special h2 { margin: 0; }
+/* bloc 2 : Hanouka — repris de l'affiche « Hanouca Sameah » de la communauté */
+.sp-fete-txt { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 40px; }
+.sp-fete-he { font-size: 96px; font-weight: 700; line-height: 1.1; background: linear-gradient(180deg, #F8E3A1 0%, #E2B95A 50%, #B88A2E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sp-fete-fr { margin-top: 8px; font-family: 'Frank Ruhl Libre', serif; font-size: 34px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #F7F2E6; }
+.sp-rule { display: flex; align-items: center; justify-content: center; gap: 14px; width: 82%; margin-top: 16px; }
+.sp-rule span { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(226,185,90,0), rgba(226,185,90,.9)); }
+.sp-rule span:last-child { background: linear-gradient(90deg, rgba(226,185,90,.9), rgba(226,185,90,0)); }
+.sp-star { width: 22px; height: 22px; fill: none; stroke: #E2B95A; stroke-width: 1.6; stroke-linejoin: round; }
+.sp-wish { margin-top: 16px; font-family: 'Frank Ruhl Libre', serif; font-size: 23px; font-style: italic; line-height: 1.4; color: #F7F2E6; }
+.sp-nuit { margin-top: 20px; padding: 6px 16px; border-radius: 999px; background: rgba(240,214,137,.12); border: 1px solid rgba(240,214,137,.45); font-family: var(--mont); font-size: 13.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 .sp-nuit:empty { display: none; }
-.sp-item { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(219,231,251,.18); }
-.sp-it { margin-top: 8px; font-family: var(--mont); font-size: 24px; font-weight: 600; line-height: 1.3; color: #F3F6FC; }
+.sp-item { width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(219,231,251,.14); }
+.sp-it { margin-top: 6px; font-family: var(--mont); font-size: 20px; font-weight: 600; line-height: 1.3; color: #F3F6FC; }
 .sp-it b { color: var(--gold); }
 /* bloc 3 : Mi Chébérakh — hébreu et traduction en alternance */
 .ms-title { margin-top: 10px; font-size: 36px; font-weight: 700; color: var(--gold); text-align: right; line-height: 1.2; }
