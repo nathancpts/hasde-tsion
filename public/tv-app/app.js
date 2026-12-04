@@ -879,7 +879,7 @@
   }
   function updateLive(now) {
     if (NIGHT) return;
-    var show = CONFIG.video && !noLiveAt(now);
+    var show = CONFIG.video && !noLiveAt(now) && !SP_ON;
     var thumbWas = $('thumb').hidden;
     $('liveBar').hidden = !show; $('thumb').hidden = !show;
     if (thumbWas !== !show && data) renderSeouda();   // largeur du bloc séouda modifiée
@@ -1022,6 +1022,52 @@
     nightCheck(); setInterval(nightCheck, 30000);
   }
 
+  /* ===== Mise en page spéciale en 3 blocs (ponctuelle) ===== */
+  // version.json → "special": { "du": "2026-12-04T00:00", "au": "2026-12-06T00:00", "paracha": "…", "parachaHe": "…",
+  //   "jours": [ { "titre": "Vendredi 4 décembre", "horaires": [["Arvit", "17:20"], …] }, … ], "chema": "9:42 · 10:33",
+  //   "bloc2": { "titre": "…", "image": "a.jpg" }, "bloc3": { "titre": "…", "image": "b.jpg" } }
+  // Pendant la période, l'écran normal est remplacé par 3 blocs (le ciel animé reste en fond) ;
+  // le live et les visuels en alternance sont suspendus.
+  var SP = (window.TV_REMOTE && window.TV_REMOTE.special) || null, SP_ON = false, spSig = '';
+  function spActive(now) {
+    if (!SP) return false;
+    var stamp = now.iso + 'T' + pad2(now.h) + ':' + pad2(now.m);
+    return (!SP.du || stamp >= SP.du) && (!SP.au || stamp < SP.au);
+  }
+  function spSetImg(id, src) { var im = $(id); if (src && im.getAttribute('src') !== src) im.setAttribute('src', src + '?v=' + (window.TV_VERSION || '')); }
+  function renderSpecial(now) {
+    var on = spActive(now);
+    if (on !== SP_ON) {
+      SP_ON = on;
+      $('special').hidden = !on; $('stage').classList.toggle('sp-on', on);
+      if (on) { $('annonce').classList.remove('on'); ANN_ON = false; }
+      try { if (data) updateLive(now); } catch (e) {}
+    }
+    if (!on) return;
+    $('spClock').innerHTML = pad2(now.h) + '<span>:</span>' + pad2(now.m);
+    var seouda = arr(data && data.seouda).map(function (d) { return d.donateur; }).filter(Boolean);
+    var sig = JSON.stringify([now.iso, seouda, birkatDonors()]);
+    if (sig === spSig) return; spSig = sig;
+    $('spDate').textContent = $('dateFr').textContent;
+    $('spDateHe').textContent = $('dateHe').textContent;
+    $('spParasha').textContent = SP.paracha || (data && data.date && data.date.parasha) || '';
+    $('spParashaHe').textContent = SP.parachaHe || '';
+    var box = $('spJours'); clear(box);
+    arr(SP.jours).forEach(function (j) {
+      var day = el('div', 'sp-day'); day.appendChild(el('span', 'sp-day-t', j.titre || ''));
+      arr(j.horaires).forEach(function (r) { var row = el('div', 'sp-row'); row.appendChild(el('span', null, r[0] || '')); row.appendChild(el('b', null, r[1] || '')); day.appendChild(row); });
+      box.appendChild(day);
+    });
+    $('spChema').hidden = !SP.chema; $('spChemaT').textContent = SP.chema || '';
+    var sb = $('spSeouda'); clear(sb);
+    if (seouda.length) seouda.forEach(function (n) { sb.appendChild(el('span', null, n)); }); else sb.textContent = '—';
+    $('spBirkat').textContent = birkatDonors().join(' · ');
+    var b2 = SP.bloc2 || {}, b3 = SP.bloc3 || {};
+    $('spT2').textContent = b2.titre || ''; $('spT3').textContent = b3.titre || '';
+    spSetImg('spImg2', b2.image); spSetImg('spImg3', b3.image);
+  }
+  setInterval(function () { try { renderSpecial(paris()); } catch (e) {} }, 1000);
+
   /* ===== Visuels / annonces plein écran (copie de TVVisualsPopup du site) ===== */
   // version.json → "visuels": { "toutes": 3, "pendant": 1, "images": ["https://…/a.jpg", "https://…/b.jpg"], "du": "…", "au": "…" }
   //   un visuel pendant « pendant » minutes toutes les « toutes » minutes, en alternance ; du/au facultatifs.
@@ -1054,7 +1100,7 @@
   }
   function updateAnnonce(now) {
     var show = '';
-    if (ANNS.length && !NIGHT && $('bigLive').hidden) {
+    if (ANNS.length && !NIGHT && !SP_ON && $('bigLive').hidden) {
       var stamp = now.iso + 'T' + pad2(now.h) + ':' + pad2(now.m);
       for (var k = 0; k < ANNS.length && !show; k++) show = annPick(ANNS[k], now, stamp);
     }
