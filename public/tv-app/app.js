@@ -1117,10 +1117,12 @@
       $('spSoirB').textContent = soir.bougies || ''; $('spSoirB').hidden = !soir.bougies;
       var tx = $('spSoirTx'); clear(tx); arr(soir.texte).forEach(function (l) { tx.appendChild(el('p', null, l)); });
       $('spSoirF').textContent = soir.fin || '';
-      // heure d'allumage : "sheqyia" (coucher du soleil du jour), "sortie-chabbat", "entree-chabbat" ou une heure fixe "HH:MM"
+      // heure d'allumage : "sheqyia" (coucher du soleil), "tseit" (sortie des étoiles), "sortie-chabbat", "entree-chabbat",
+      // une heure fixe "HH:MM", ou rien (pas d'heure affichée — en semaine, en attendant la confirmation du rav)
       var al = soir.allumage, lab = '', hm = '';
       var shb = currentShabbat(now.iso);
       if (al === 'sheqyia') { hm = (rawToday().filter(function (t) { return /sheq|chekia|coucher/i.test(t.label); })[0] || {}).value || ''; lab = 'Allumage dès le coucher du soleil'; }
+      else if (al === 'tseit') { hm = (rawToday().filter(function (t) { return /sortie des [ée]toiles|tse[iy]t/i.test(t.label); })[0] || {}).value || ''; lab = 'Allumage à la sortie des étoiles'; }
       else if (al === 'sortie-chabbat') { hm = shb && shb.satDate === now.iso ? shb.havdalah : ''; lab = 'Allumage à la sortie de Chabbat'; }
       else if (al === 'entree-chabbat') { hm = shb && shb.friDate === now.iso ? shb.candle : ''; lab = 'Allumage avant l’entrée de Chabbat'; }
       else if (/^\d{1,2}:\d{2}$/.test(al || '')) { hm = al; lab = 'Allumage'; }
