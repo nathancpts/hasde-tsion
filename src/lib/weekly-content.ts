@@ -31,15 +31,12 @@ export const PARASHA_BLOCS: ParashaBloc[] = _current.blocs;
 
 // Date (lundi) de la semaine pour laquelle ces donateurs sont valables.
 // Format YYYY-MM-DD. Dès le lundi suivant, la liste se vide automatiquement.
-const DONATIONS_WEEK_MONDAY = "2026-11-16";
+const DONATIONS_WEEK_MONDAY = "2026-11-30";
 
 const _DONATIONS_RAW: Donation[] = [
   {
-    donateur: "Famille Cohen Bruno",
-    dedicace: "Hazak aux Familles Cohen Bruno, Zarhi Rudy et Mimouni Bryan, qui prennent sur eux la Parachat Vayetse ✨",
+    donateur: "Avram Niddam",
   },
-  { donateur: "Famille Zarhi Rudy" },
-  { donateur: "Famille Mimouni Bryan" },
 ];
 
 function currentMondayISO(now = new Date()): string {

@@ -2,29 +2,28 @@ import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
 import { getDonationsRepas } from "./weekly-content.ts";
 
-// Semaine du lundi 16 au dimanche 22 novembre 2026 (Chabbat Vayetse, 21 nov)
-const day = (d: number, h = 10, m = 0) => new Date(2026, 10, d, h, m);
+// Semaine du lundi 30 novembre au dimanche 6 décembre 2026 (Chabbat Vayeshev, 5 déc)
+const day = (m: number, d: number, h = 10, min = 0) => new Date(2026, m, d, h, min);
 
-describe("Séouda Vayetse : dédicace de la semaine", () => {
-  test("les trois familles sont affichées pendant toute la semaine", () => {
-    for (const d of [16, 19, 20, 21, 22]) {
-      const dons = getDonationsRepas(day(d));
+describe("Séouda Vayeshev : offrande de la semaine", () => {
+  test("Avram Niddam est affiché pendant toute la semaine", () => {
+    for (const [m, d] of [[10, 30], [11, 1], [11, 4], [11, 5], [11, 6]] as const) {
+      const dons = getDonationsRepas(day(m, d));
       assert.deepEqual(
         dons.map((x) => x.donateur),
-        ["Famille Cohen Bruno", "Famille Zarhi Rudy", "Famille Mimouni Bryan"],
-        `liste attendue le ${d} novembre`,
+        ["Avram Niddam"],
+        `liste attendue le ${d}/${m + 1}`,
       );
     }
   });
 
-  test("la dédicace reprend le texte demandé, une seule fois", () => {
-    const dons = getDonationsRepas(day(20));
-    assert.equal(dons[0].dedicace, "Hazak aux Familles Cohen Bruno, Zarhi Rudy et Mimouni Bryan, qui prennent sur eux la Parachat Vayetse ✨");
-    assert.equal(dons.filter((x) => x.dedicace).length, 1);
+  test("aucune dédicace cette semaine", () => {
+    const dons = getDonationsRepas(day(11, 4));
+    assert.equal(dons.filter((x) => x.dedicace || x.dedicaceHe).length, 0);
   });
 
   test("la liste se vide le lundi suivant", () => {
-    assert.deepEqual(getDonationsRepas(day(23)), []);
-    assert.deepEqual(getDonationsRepas(day(30)), []);
+    assert.deepEqual(getDonationsRepas(day(11, 7)), []);
+    assert.deepEqual(getDonationsRepas(day(11, 14)), []);
   });
 });
