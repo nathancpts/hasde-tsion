@@ -265,3 +265,8 @@ ul { margin: 0; }
 .sp-jours.big .sp-day-t { font-size: 13.5px; }
 .sp-jours.big ~ .sp-chema span { font-size: 21px; }
 .sp-jours.big ~ .sp-chema b { font-size: 28px; }
+/* heure d'allumage du soir */
+.sp-soir-h { display: flex; flex-direction: column; align-items: center; margin-top: 18px; }
+.sp-soir-h[hidden] { display: none; }
+.sp-soir-hl { font-family: var(--mont); font-size: 13px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: #DBE7FB; }
+.sp-soir-h b { margin-top: 4px; font-family: var(--mont); font-size: 54px; font-weight: 900; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
