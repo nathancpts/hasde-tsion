@@ -572,7 +572,7 @@
   var lastSun = 0, lastSky = 0, lastT = 0, sunCost = 0, sunFpsNow = CONFIG.sunFps;
   var NIGHT = false;
   function loop(t) {
-    if (!document.hidden && !NIGHT && !ANN_ON && !SP_ON) {
+    if (!document.hidden && !NIGHT && !ANN_ON) {
       var dt = Math.min(t - (lastT || t), 100); lastT = t;
       if (t - lastSun >= 1000 / sunFpsNow) {
         lastSun = t;
@@ -1026,8 +1026,8 @@
   // version.json → "special": { "du": "2026-12-04T00:00", "au": "2026-12-06T00:00", "paracha": "…", "parachaHe": "…",
   //   "jours": [ { "titre": "Vendredi 4 décembre", "horaires": [["Arvit", "17:20"], …] }, … ], "chema": "9:42 · 10:33",
   //   "allumages": ["2026-12-04T16:30", "2026-12-05T17:50", …] }   ← heure d'allumage de chaque soir de Hanouka
-  // Pendant la période, l'écran normal est remplacé par l'écran de fête ; le ciel, le live et les visuels
-  // en alternance sont suspendus (moins de calcul pour la télé).
+  // Pendant la période, l'écran normal est remplacé par les 3 blocs (le ciel animé reste en fond) ;
+  // le live et les visuels en alternance sont suspendus.
   var SP = (window.TV_REMOTE && window.TV_REMOTE.special) || null, SP_ON = false, spSig = '';
   var NUITS = ['', '1er soir', '2e soir', '3e soir', '4e soir', '5e soir', '6e soir', '7e soir', '8e soir'];
   function spStamp(now) { return now.iso + 'T' + pad2(now.h) + ':' + pad2(now.m); }
@@ -1037,14 +1037,7 @@
     return (!SP.du || stamp >= SP.du) && (!SP.au || stamp < SP.au);
   }
   function renderMenorah(now) {
-    var stamp = spStamp(now), lit = arr(SP.allumages).filter(function (t) { return t <= stamp; }).length;
-    lit = Math.min(8, lit);
-    var cs = document.querySelectorAll('#special .mn-c');
-    for (var k = 0; k < cs.length; k++) {
-      var i = +cs[k].getAttribute('data-i');
-      cs[k].classList.toggle('lit', i === 0 ? lit > 0 : i <= lit);
-    }
-    document.querySelector('#special .sp-mwrap').classList.toggle('on', lit > 0);
+    var stamp = spStamp(now), lit = Math.min(8, arr(SP.allumages).filter(function (t) { return t <= stamp; }).length);
     var next = arr(SP.allumages)[lit];
     $('spNuit').textContent = lit > 0 ? NUITS[lit] + ' de Hanouka' : (next ? 'Allumage ce soir · ' + next.slice(11) : '');
   }
