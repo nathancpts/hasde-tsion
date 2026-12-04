@@ -208,6 +208,11 @@ ul { margin: 0; }
 .sp-names { margin-top: 6px; font-family: var(--mont); font-size: 20px; font-weight: 700; color: #F3F6FC; line-height: 1.35; }
 .sp-names span { display: block; }
 .sp-names.sp-small { font-size: 15px; font-weight: 500; line-height: 1.55; color: #DBE7FB; }
+/* Birkat Hachana mise en avant */
+.sp-birkat { padding: 14px 18px 16px; border-radius: 18px; background: rgba(240,214,137,.10); border: 1px solid rgba(240,214,137,.5); }
+.sp-birkat-t { margin-top: 4px; font-family: var(--mont); font-size: 22px; font-weight: 800; color: var(--gold); }
+.sp-birkat-n span { white-space: nowrap; }
+.sp-birkat-n { margin-top: 8px; font-family: var(--mont); font-size: 18px; font-weight: 600; line-height: 1.55; color: #F3F6FC; }
 .special h2 { margin: 0; }
 /* bloc 2 : Hanouka — repris de l'affiche « Hanouca Sameah » de la communauté */
 .sp-fete-txt { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 40px; }
@@ -242,4 +247,3 @@ ul { margin: 0; }
 .ms-fr .ms-amen { font-weight: 700; color: var(--gold); }
 .ms-prov { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(219,231,251,.18); font-family: var(--mont); font-size: 16px; font-weight: 600; font-style: italic; line-height: 1.4; color: #F3F6FC; }
 .ms-prov span { display: block; margin-top: 3px; font-style: normal; font-size: 11.34px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
-.sp-foot .label { letter-spacing: .22em; }

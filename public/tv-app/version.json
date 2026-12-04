@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04.7",
+  "version": "2026-12-04.8",
   "sunFps": 30,
   "video": true,
   "liveGrandMinutes": 0,
@@ -76,6 +76,9 @@
     "allumages": [
       "2026-12-04T16:30",
       "2026-12-05T17:50"
+    ],
+    "seouda": [
+      "Avram Niddam"
     ]
   }
 }

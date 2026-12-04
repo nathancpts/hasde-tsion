@@ -1052,7 +1052,8 @@
     if (!on) return;
     $('spClock').innerHTML = pad2(now.h) + '<span>:</span>' + pad2(now.m);
     renderMenorah(now);
-    var seouda = arr(data && data.seouda).map(function (d) { return d.donateur; }).filter(Boolean);
+    // "seouda" dans version.json → remplace la séouda du site pour cet écran (sinon : données du site)
+    var seouda = (arr(SP.seouda).length ? arr(SP.seouda) : arr(data && data.seouda).map(function (d) { return d.donateur; })).filter(Boolean);
     var sig = JSON.stringify([now.iso, seouda, birkatDonors()]);
     if (sig === spSig) return; spSig = sig;
     $('spDate').textContent = $('dateFr').textContent;
@@ -1068,7 +1069,8 @@
     $('spChema').hidden = !SP.chema; $('spChemaT').textContent = SP.chema || '';
     var sb = $('spSeouda'); clear(sb);
     if (seouda.length) seouda.forEach(function (n) { sb.appendChild(el('span', null, n)); }); else sb.textContent = '—';
-    $('spBirkat').textContent = birkatDonors().join(' · ');
+    var bk = $('spBirkat'); clear(bk);
+    birkatDonors().forEach(function (n, i) { if (i) bk.appendChild(document.createTextNode(' · ')); bk.appendChild(el('span', null, n)); });
   }
   setInterval(function () { try { renderSpecial(paris()); } catch (e) {} }, 1000);
 
