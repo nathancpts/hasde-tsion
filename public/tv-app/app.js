@@ -572,7 +572,7 @@
   var lastSun = 0, lastSky = 0, lastT = 0, sunCost = 0, sunFpsNow = CONFIG.sunFps;
   var NIGHT = false;
   function loop(t) {
-    if (!document.hidden && !NIGHT && !ANN_ON) {
+    if (!document.hidden && !NIGHT && !ANN_ON && !SP_ON) {
       var dt = Math.min(t - (lastT || t), 100); lastT = t;
       if (t - lastSun >= 1000 / sunFpsNow) {
         lastSun = t;
