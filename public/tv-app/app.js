@@ -1044,7 +1044,7 @@
       var i = +cs[k].getAttribute('data-i');
       cs[k].classList.toggle('lit', i === 0 ? lit > 0 : i <= lit);
     }
-    document.querySelector('#special .sp-menorah').classList.toggle('on', lit > 0);
+    document.querySelector('#special .sp-mwrap').classList.toggle('on', lit > 0);
     var next = arr(SP.allumages)[lit];
     $('spNuit').textContent = lit > 0 ? NUITS[lit] + ' de Hanouka' : (next ? 'Allumage ce soir · ' + next.slice(11) : '');
   }
