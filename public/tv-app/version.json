@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04.14",
+  "version": "2026-12-11.1",
   "sunFps": 30,
   "video": true,
   "liveGrandMinutes": 0,
@@ -38,6 +38,12 @@
       ],
       "2026-12-05": [
         "Avram Niddam"
+      ],
+      "2026-12-11": [
+        "Dahan Franck"
+      ],
+      "2026-12-12": [
+        "Dahan Franck"
       ]
     },
     "allumages": [
